@@ -1,4 +1,4 @@
-// UI module: builds the result card
+// UI module: builds the result card and the favorites list
 
 // Create an element with optional text and class name
 function createElement(tag, text, className) {
@@ -38,13 +38,37 @@ function buildBack(entries) {
   return back;
 }
 
-// Render the full result card inside the container
+// Render the full result card and the favorite button
 export function renderCard(container, word, entries, translation) {
   container.innerHTML = "";
 
   const card = createElement("article", "", "word-card");
   card.appendChild(buildFront(word, translation));
   card.appendChild(buildBack(entries));
-
   container.appendChild(card);
+
+  const button = createElement("button", "Add to favorites", "favorite-button");
+  button.type = "button";
+  button.dataset.word = word;
+  button.dataset.translation = translation;
+  container.appendChild(button);
+}
+
+// Render the list of favorite words
+export function renderFavorites(list, emptyMessage, favorites) {
+  list.innerHTML = "";
+  emptyMessage.hidden = favorites.length > 0;
+
+  favorites.forEach((item) => {
+    const listItem = createElement("li", "", "favorite-item");
+    listItem.appendChild(createElement("span", `${item.word} - ${item.translation}`));
+
+    const removeButton = createElement("button", "Remove", "remove-button");
+    removeButton.type = "button";
+    removeButton.dataset.word = item.word;
+    removeButton.setAttribute("aria-label", `Remove ${item.word} from favorites`);
+    listItem.appendChild(removeButton);
+
+    list.appendChild(listItem);
+  });
 }
