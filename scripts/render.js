@@ -79,3 +79,43 @@ export function renderRecent(list, searches) {
     list.appendChild(item);
   });
 }
+
+// Render the saved words as cards
+export function renderSavedWords(list, emptyMessage, words) {
+  list.innerHTML = "";
+  emptyMessage.hidden = words.length > 0;
+
+  words.forEach((item) => {
+    const card = createElement("li", "", "saved-card");
+    if (item.learned) {
+      card.classList.add("learned");
+    }
+
+    const top = createElement("div", "", "saved-top");
+    const titles = createElement("div");
+    titles.appendChild(createElement("h3", item.word, "saved-word"));
+    titles.appendChild(createElement("p", item.translation, "saved-translation"));
+    top.appendChild(titles);
+
+    const deleteButton = createElement("button", "🗑", "delete-button");
+    deleteButton.type = "button";
+    deleteButton.dataset.word = item.word;
+    deleteButton.setAttribute("aria-label", `Remove ${item.word} from saved words`);
+    top.appendChild(deleteButton);
+    card.appendChild(top);
+
+    card.appendChild(createElement("p", item.definition, "saved-definition"));
+
+    const label = createElement("label", "", "learned-label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "learned-checkbox";
+    checkbox.checked = item.learned;
+    checkbox.dataset.word = item.word;
+    label.appendChild(checkbox);
+    label.appendChild(document.createTextNode(" Mark as learned"));
+    card.appendChild(label);
+
+    list.appendChild(card);
+  });
+}
