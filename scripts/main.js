@@ -1,0 +1,1 @@
+console.log("Spanish Word Coach loaded.");

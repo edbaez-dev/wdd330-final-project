@@ -1,0 +1,91 @@
+/* Base styles */
+:root {
+  --blue: #0057a8;
+  --light: #f4f7fb;
+  --text: #1a1a1a;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--light);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Header and footer */
+header {
+  background-color: var(--blue);
+  color: var(--white);
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+footer {
+  background-color: var(--blue);
+  color: var(--white);
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Main layout */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+section {
+  background-color: var(--white);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+input {
+  padding: 0.6rem;
+  font-size: 1rem;
+  border: 2px solid var(--blue);
+  border-radius: 4px;
+}
+
+button {
+  padding: 0.6rem;
+  font-size: 1rem;
+  background-color: var(--blue);
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Favorites list */
+#favorites-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Larger screens */
+@media (min-width: 600px) {
+  form {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  input {
+    flex: 1;
+  }
+}
