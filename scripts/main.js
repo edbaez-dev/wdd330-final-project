@@ -1,4 +1,5 @@
 import { getDefinitions } from "./wiktionary.js";
+import { getTranslation } from "./mymemory.js";
 
 const form = document.querySelector("#search-form");
 const input = document.querySelector("#word-input");
@@ -16,9 +17,15 @@ form.addEventListener("submit", async (event) => {
   resultContainer.innerHTML = "<p>Loading...</p>";
 
   try {
-    const entries = await getDefinitions(word);
+    // Call both APIs at the same time
+    const [entries, translation] = await Promise.all([
+      getDefinitions(word),
+      getTranslation(word)
+    ]);
+
     console.log(entries);
-    resultContainer.innerHTML = "<p>Definitions found. Check the console.</p>";
+    console.log(translation);
+    resultContainer.innerHTML = "<p>Data loaded. Check the console.</p>";
   } catch (error) {
     resultContainer.innerHTML = `<p>${error.message}</p>`;
   }
