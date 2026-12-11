@@ -89,3 +89,31 @@ button {
     flex: 1;
   }
 }
+
+/* Result card */
+.word-card {
+  border: 2px solid var(--blue);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card-front,
+.card-back {
+  padding: 1rem;
+}
+
+.card-front {
+  background-color: var(--blue);
+  color: var(--white);
+  text-align: center;
+}
+
+.card-word {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.card-translation {
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
+}
