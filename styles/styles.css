@@ -1,9 +1,13 @@
-/* Base styles */
+/* Graphic identity: colors */
 :root {
-  --blue: #0057a8;
-  --light: #f4f7fb;
-  --text: #1a1a1a;
-  --white: #ffffff;
+  --primary: #b23a48;
+  --primary-dark: #8e2d39;
+  --secondary: #f2b134;
+  --background: #fff8ee;
+  --surface: #ffffff;
+  --text: #2b2b2b;
+  --success: #2e7d5b;
+  --border: #e5dccd;
 }
 
 * {
@@ -12,42 +16,106 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: var(--light);
+  font-family: "Open Sans", sans-serif;
+  font-size: 16px;
+  background-color: var(--background);
   color: var(--text);
   line-height: 1.5;
 }
 
-/* Header and footer */
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* Header and navigation (mobile first) */
 header {
-  background-color: var(--blue);
-  color: var(--white);
-  text-align: center;
-  padding: 1.5rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background-color: var(--primary);
+  color: var(--surface);
 }
 
-footer {
-  background-color: var(--blue);
-  color: var(--white);
-  text-align: center;
-  padding: 1rem;
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
 }
 
-/* Main layout */
+#menu-button {
+  padding: 0.2rem 0.6rem;
+  font-size: 1.4rem;
+  border: 2px solid var(--surface);
+}
+
+#main-nav {
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+#main-nav.open {
+  display: flex;
+}
+
+#main-nav a {
+  padding: 0.4rem 0.8rem;
+  color: var(--surface);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+#main-nav a:hover {
+  background-color: var(--primary-dark);
+}
+
+#main-nav a.active {
+  background-color: var(--secondary);
+  color: var(--text);
+}
+
+/* Main layout: single column on mobile, centered on desktop */
 main {
   max-width: 800px;
   margin: 0 auto;
   padding: 1rem;
 }
 
-section {
-  background-color: var(--white);
+/* Buttons */
+button {
+  padding: 0.6rem 1rem;
+  font-family: "Open Sans", sans-serif;
+  font-size: 1rem;
+  background-color: var(--primary);
+  color: var(--surface);
+  border: none;
   border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
 }
 
-/* Form */
+button:hover {
+  background-color: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+/* Search form */
 form {
   display: flex;
   flex-direction: column;
@@ -56,110 +124,113 @@ form {
 
 input {
   padding: 0.6rem;
+  font-family: "Open Sans", sans-serif;
   font-size: 1rem;
-  border: 2px solid var(--blue);
-  border-radius: 4px;
+  border: 2px solid var(--primary);
+  border-radius: 8px;
 }
 
-button {
-  padding: 0.6rem;
-  font-size: 1rem;
-  background-color: var(--blue);
-  color: var(--white);
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
+/* Recent searches */
+#recent-searches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
 }
 
-/* Favorites list */
-#favorites-list {
-  list-style: none;
-  padding: 0;
+#recent-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* Larger screens */
-@media (min-width: 600px) {
-  form {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  input {
-    flex: 1;
-  }
+.recent-chip {
+  padding: 0.25rem 0.9rem;
+  font-size: 0.9rem;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--text);
+  border-radius: 999px;
+  animation: slideIn 0.4s ease;
 }
 
-/* Result card with flip effect */
+.recent-chip:hover {
+  background-color: var(--secondary);
+}
+
+/* Result card */
 .word-card {
-  perspective: 1000px;
+  padding: 1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   animation: fadeIn 0.5s ease;
 }
 
-.card-inner {
-  display: grid;
-  transform-style: preserve-3d;
-  transition: transform 0.6s;
-}
-
-.word-card.is-flipped .card-inner {
-  transform: rotateY(180deg);
-}
-
-.card-front,
-.card-back {
-  grid-area: 1 / 1;
-  padding: 1rem;
-  border: 2px solid var(--blue);
-  border-radius: 8px;
-  backface-visibility: hidden;
-}
-
-.card-front {
+.card-header {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background-color: var(--blue);
-  color: var(--white);
-  text-align: center;
-}
-
-.card-back {
-  background-color: var(--white);
-  transform: rotateY(180deg);
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
 .card-word {
   margin: 0;
   font-size: 2rem;
+  color: var(--primary);
+  text-transform: capitalize;
 }
 
 .card-translation {
-  margin: 0.5rem 0 0;
-  font-size: 1.25rem;
+  margin: 0.25rem 0 0;
+  font-size: 1.1rem;
 }
 
-/* Favorites */
-.favorite-button,
-.flip-button {
-  margin-top: 0.75rem;
-  margin-right: 0.5rem;
+.entry h4 {
+  margin: 1rem 0 0.5rem;
 }
 
-.favorite-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--light);
+.entry ol {
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
-.remove-button {
-  padding: 0.3rem 0.6rem;
-  font-size: 0.9rem;
+.entry li {
+  margin-bottom: 0.75rem;
 }
 
-/* Animations and hover effects */
+.example {
+  margin: 0.25rem 0 0;
+  font-style: italic;
+  color: #555555;
+}
+
+/* Message area: loading, word not found, and errors */
+#message-area {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background-color: var(--surface);
+  border: 2px dashed var(--text);
+  border-radius: 8px;
+}
+
+#message-area:empty {
+  display: none;
+}
+
+/* Footer */
+footer {
+  padding: 1rem;
+  background-color: var(--primary);
+  color: var(--surface);
+  text-align: center;
+}
+
+/* Animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -180,20 +251,25 @@ button {
   }
 }
 
-button {
-  transition: background-color 0.3s, transform 0.2s;
-}
+/* Larger screens */
+@media (min-width: 700px) {
+  form {
+    flex-direction: row;
+    align-items: center;
+  }
 
-button:hover {
-  background-color: #003f7a;
-  transform: scale(1.05);
-}
+  input {
+    flex: 1;
+  }
 
-.favorite-item {
-  animation: slideIn 0.4s ease;
-  transition: background-color 0.3s;
-}
+  #menu-button {
+    display: none;
+  }
 
-.favorite-item:hover {
-  background-color: var(--light);
+  #main-nav {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    margin-top: 0;
+  }
 }

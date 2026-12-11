@@ -1,16 +1,29 @@
 // Storage module: saves and reads data from localStorage
-const FAVORITES_KEY = "favorites";
+const SAVED_KEY = "savedWords";
+const RECENT_KEY = "recentSearches";
 const LAST_WORD_KEY = "lastWord";
-const SEARCH_COUNT_KEY = "searchCount";
+const MAX_RECENT = 5;
 
-// Read the favorite words list
-export function getFavorites() {
-  return JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
+// Read the saved words list
+export function getSavedWords() {
+  return JSON.parse(localStorage.getItem(SAVED_KEY)) || [];
 }
 
-// Save the favorite words list
-export function saveFavorites(favorites) {
-  localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+// Save the saved words list
+export function saveSavedWords(words) {
+  localStorage.setItem(SAVED_KEY, JSON.stringify(words));
+}
+
+// Read the recent searches
+export function getRecentSearches() {
+  return JSON.parse(localStorage.getItem(RECENT_KEY)) || [];
+}
+
+// Add a word at the start of the recent searches
+export function addRecentSearch(word) {
+  const recent = getRecentSearches().filter((item) => item !== word);
+  recent.unshift(word);
+  localStorage.setItem(RECENT_KEY, JSON.stringify(recent.slice(0, MAX_RECENT)));
 }
 
 // Read the last searched word
@@ -21,14 +34,4 @@ export function getLastWord() {
 // Save the last searched word
 export function saveLastWord(word) {
   localStorage.setItem(LAST_WORD_KEY, word);
-}
-
-// Read the total number of searches
-export function getSearchCount() {
-  return Number(localStorage.getItem(SEARCH_COUNT_KEY)) || 0;
-}
-
-// Add one to the total number of searches
-export function increaseSearchCount() {
-  localStorage.setItem(SEARCH_COUNT_KEY, getSearchCount() + 1);
 }
