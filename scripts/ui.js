@@ -38,14 +38,20 @@ function buildBack(entries) {
   return back;
 }
 
-// Render the full result card and the favorite button
+// Render the full result card and its buttons
 export function renderCard(container, word, entries, translation) {
   container.innerHTML = "";
 
   const card = createElement("article", "", "word-card");
-  card.appendChild(buildFront(word, translation));
-  card.appendChild(buildBack(entries));
+  const inner = createElement("div", "", "card-inner");
+  inner.appendChild(buildFront(word, translation));
+  inner.appendChild(buildBack(entries));
+  card.appendChild(inner);
   container.appendChild(card);
+
+  const flipButton = createElement("button", "Flip card", "flip-button");
+  flipButton.type = "button";
+  container.appendChild(flipButton);
 
   const button = createElement("button", "Add to favorites", "favorite-button");
   button.type = "button";

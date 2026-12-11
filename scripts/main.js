@@ -79,10 +79,14 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-// Event: click the "Add to favorites" button
+// Event: click the "Add to favorites" or "Flip card" button
 resultContainer.addEventListener("click", (event) => {
   if (event.target.matches(".favorite-button")) {
     addFavorite(event.target.dataset.word, event.target.dataset.translation);
+  }
+
+  if (event.target.matches(".flip-button")) {
+    resultContainer.querySelector(".word-card").classList.toggle("is-flipped");
   }
 });
 

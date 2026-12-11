@@ -90,22 +90,43 @@ button {
   }
 }
 
-/* Result card */
+/* Result card with flip effect */
 .word-card {
-  border: 2px solid var(--blue);
-  border-radius: 8px;
-  overflow: hidden;
+  perspective: 1000px;
+  animation: fadeIn 0.5s ease;
+}
+
+.card-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.word-card.is-flipped .card-inner {
+  transform: rotateY(180deg);
 }
 
 .card-front,
 .card-back {
+  grid-area: 1 / 1;
   padding: 1rem;
+  border: 2px solid var(--blue);
+  border-radius: 8px;
+  backface-visibility: hidden;
 }
 
 .card-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background-color: var(--blue);
   color: var(--white);
   text-align: center;
+}
+
+.card-back {
+  background-color: var(--white);
+  transform: rotateY(180deg);
 }
 
 .card-word {
@@ -119,8 +140,10 @@ button {
 }
 
 /* Favorites */
-.favorite-button {
+.favorite-button,
+.flip-button {
   margin-top: 0.75rem;
+  margin-right: 0.5rem;
 }
 
 .favorite-item {
@@ -134,4 +157,43 @@ button {
 .remove-button {
   padding: 0.3rem 0.6rem;
   font-size: 0.9rem;
+}
+
+/* Animations and hover effects */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+button {
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background-color: #003f7a;
+  transform: scale(1.05);
+}
+
+.favorite-item {
+  animation: slideIn 0.4s ease;
+  transition: background-color 0.3s;
+}
+
+.favorite-item:hover {
+  background-color: var(--light);
 }
