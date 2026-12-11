@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practice your saved Spanish words with flashcards in Spanish Word Coach.">
+  <title>Flashcards - Spanish Word Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/styles.css">
+  <script type="module" src="scripts/flashcards.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Spanish Word Coach</h1>
+    <button type="button" id="menu-button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="index.html">Search</a>
+      <a href="saved.html">Saved Words</a>
+      <a href="flashcards.html" class="active" aria-current="page">Flashcards</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Flashcards</h2>
+    <p id="flashcards-empty" hidden>You have no saved words yet. <a href="index.html">Search a word</a> and save it to start practicing.</p>
+
+    <section id="flashcards-area" aria-label="Flashcard review">
+      <p id="card-counter" aria-live="polite"></p>
+      <button type="button" id="flashcard" class="flashcard" aria-label="Flip flashcard">
+        <span class="flashcard-inner">
+          <span class="flashcard-face flashcard-front" id="card-front"></span>
+          <span class="flashcard-face flashcard-back" id="card-back"></span>
+        </span>
+      </button>
+      <p class="hint">Click the card to flip it.</p>
+      <div class="flashcard-buttons">
+        <button type="button" id="previous-button">Previous</button>
+        <button type="button" id="next-button">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Eduardo Baez | WDD 330</p>
+  </footer>
+</body>
+</html>

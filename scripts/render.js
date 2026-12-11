@@ -119,3 +119,18 @@ export function renderSavedWords(list, emptyMessage, words) {
     list.appendChild(card);
   });
 }
+
+// Render the two faces of a flashcard
+export function renderFlashcard(front, back, item) {
+  front.innerHTML = "";
+  back.innerHTML = "";
+
+  front.appendChild(createElement("span", item.word, "flashcard-word"));
+
+  back.appendChild(createElement("span", item.translation, "flashcard-translation"));
+  back.appendChild(createElement("span", item.definition, "flashcard-definition"));
+
+  if (item.example) {
+    back.appendChild(createElement("span", item.example, "flashcard-example"));
+  }
+}

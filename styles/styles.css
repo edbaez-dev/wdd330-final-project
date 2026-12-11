@@ -364,3 +364,93 @@ input[type="checkbox"] {
 .start-link:hover {
   background-color: var(--primary-dark);
 }
+
+/* Flashcards page */
+#card-counter,
+.hint {
+  text-align: center;
+}
+
+.flashcard {
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  padding: 0;
+  background-color: transparent;
+  color: var(--text);
+  perspective: 1000px;
+}
+
+.flashcard:hover {
+  background-color: transparent;
+  transform: none;
+}
+
+.flashcard-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.flashcard.is-flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  overflow-y: auto;
+  text-align: center;
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  backface-visibility: hidden;
+}
+
+.flashcard-front {
+  background-color: var(--primary);
+  color: var(--surface);
+}
+
+.flashcard-back {
+  background-color: var(--surface);
+  transform: rotateY(180deg);
+}
+
+.flashcard-word {
+  font-family: "Poppins", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.flashcard-translation {
+  font-family: "Poppins", sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.flashcard-definition {
+  font-weight: 600;
+}
+
+.flashcard-example {
+  font-style: italic;
+  color: #555555;
+}
+
+.flashcard-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
